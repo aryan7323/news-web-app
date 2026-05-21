@@ -7,7 +7,7 @@
 // ============================================================
 
 const CONFIG = {
-  API_KEY: 'YOUR_API_KEY_HERE',        // <-- Paste your NewsAPI key here
+  API_KEY: 'a7151784e72c434a9237160a9ed5cbb0',        // <-- Paste your NewsAPI key here
   BASE_URL: 'https://newsapi.org/v2',
   DEFAULT_COUNTRY: 'us',               // Change country code as needed
   DEFAULT_CATEGORY: 'general',
