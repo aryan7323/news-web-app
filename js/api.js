@@ -3,14 +3,13 @@ const API = {
     try {
       let newsUrl;
       if (query) {
-        newsUrl = `${CONFIG.BASE_URL}/everything?q=${encodeURIComponent(query)}&pageSize=${CONFIG.PAGE_SIZE}&apiKey=${CONFIG.API_KEY}`;
+        newsUrl = `https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}&pageSize=10&apiKey=${CONFIG.API_KEY}`;
       } else {
-        newsUrl = `${CONFIG.BASE_URL}/top-headlines?category=${category}&pageSize=${CONFIG.PAGE_SIZE}&country=us&apiKey=${CONFIG.API_KEY}`;
+        newsUrl = `https://newsapi.org/v2/top-headlines?category=${category}&pageSize=10&country=us&apiKey=${CONFIG.API_KEY}`;
       }
-      const proxyUrl = `${CONFIG.PROXY_URL}${encodeURIComponent(newsUrl)}`;
+      const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(newsUrl)}`;
       const response = await fetch(proxyUrl);
-      const raw = await response.json();
-      const data = JSON.parse(raw.contents);
+      const data = await response.json();
       if (data.status !== 'ok') throw new Error(data.message || 'Failed to fetch news');
       return data.articles.map(article => ({
         title: article.title,
