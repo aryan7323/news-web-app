@@ -13,7 +13,9 @@ const API = {
         const topic = topicMap[category] || 'breaking-news';
         url = `${CONFIG.BASE_URL}/top-headlines?topic=${topic}&lang=en&max=${CONFIG.PAGE_SIZE}&apikey=${CONFIG.API_KEY}`;
       }
-      const response = await fetch(url);
+      const response = await fetch(url, {
+        headers: { 'Accept': 'application/json' }
+      });
       const data = await response.json();
       if (!response.ok) throw new Error(data.errors?.[0] || 'Failed to fetch');
       return data.articles.map(a => ({
