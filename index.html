@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PulseNews – Live Headlines</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-pulse">Pulse</span><span class="logo-news">News</span>
+      </div>
+      <nav class="nav-categories" id="navCategories">
+        <button class="cat-btn active" data-cat="general">General</button>
+        <button class="cat-btn" data-cat="technology">Tech</button>
+        <button class="cat-btn" data-cat="business">Business</button>
+        <button class="cat-btn" data-cat="sports">Sports</button>
+        <button class="cat-btn" data-cat="health">Health</button>
+        <button class="cat-btn" data-cat="science">Science</button>
+        <button class="cat-btn" data-cat="entertainment">Entertainment</button>
+      </nav>
+      <div class="header-right">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search news…"/>
+          <button id="searchBtn">&#9906;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE</div>
+    <div class="ticker-track" id="tickerTrack">Loading headlines…</div>
+  </div>
+
+  <!-- HERO -->
+  <main class="main-container">
+    <section class="hero-section" id="heroSection">
+      <div class="hero-card" id="heroCard">
+        <div class="hero-img-wrap">
+          <img id="heroImg" src="" alt=""/>
+          <div class="hero-gradient"></div>
+        </div>
+        <div class="hero-content">
+          <span class="hero-tag" id="heroTag">Loading</span>
+          <h1 class="hero-title" id="heroTitle">Fetching top story…</h1>
+          <p class="hero-desc" id="heroDesc"></p>
+          <a class="hero-btn" id="heroLink" href="#" target="_blank">Read Full Story →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <section class="grid-section">
+      <div class="section-header">
+        <h2 class="section-title" id="sectionTitle">Latest News</h2>
+        <span class="article-count" id="articleCount"></span>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Fetching latest news…</p>
+      </div>
+      <div class="error-box" id="errorBox" style="display:none;">
+        <h3>Could not load news</h3>
+        <p id="errorMsg">Check your API key or internet connection.</p>
+        <button onclick="retryFetch()">Retry</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose">✕</button>
+      <img class="modal-img" id="modalImg" src="" alt=""/>
+      <div class="modal-body">
+        <span class="modal-tag" id="modalTag"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <a class="modal-link" id="modalLink" href="#" target="_blank">Read Full Article on Source →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>PulseNews &copy; 2025 &bull; Powered by <a href="https://newsapi.org" target="_blank">NewsAPI.org</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
