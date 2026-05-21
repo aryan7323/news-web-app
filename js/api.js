@@ -1,23 +1,28 @@
 const API = {
   async fetchNews(category = 'general', query = '') {
     try {
-      let newsUrl;
+      let url;
+      const topicMap = {
+        general: 'breaking-news', tech: 'technology',
+        business: 'business', sports: 'sports',
+        health: 'health', science: 'science', entertainment: 'entertainment'
+      };
       if (query) {
-        newsUrl = `https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}&pageSize=10&apiKey=${CONFIG.API_KEY}`;
+        url = `${CONFIG.BASE_URL}/search?q=${encodeURIComponent(query)}&lang=en&max=${CONFIG.PAGE_SIZE}&apikey=${CONFIG.API_KEY}`;
       } else {
-        newsUrl = `https://newsapi.org/v2/top-headlines?category=${category}&pageSize=10&country=us&apiKey=${CONFIG.API_KEY}`;
+        const topic = topicMap[category] || 'breaking-news';
+        url = `${CONFIG.BASE_URL}/top-headlines?topic=${topic}&lang=en&max=${CONFIG.PAGE_SIZE}&apikey=${CONFIG.API_KEY}`;
       }
-      const proxyUrl = `https://thingproxy.freeboard.io/fetch/${newsUrl}`;
-      const response = await fetch(proxyUrl);
+      const response = await fetch(url);
       const data = await response.json();
-      if (data.status !== 'ok') throw new Error(data.message || 'Failed to fetch news');
-      return data.articles.map(article => ({
-        title: article.title,
-        description: article.description,
-        url: article.url,
-        urlToImage: article.urlToImage,
-        publishedAt: article.publishedAt,
-        source: { name: article.source?.name || 'Unknown' },
+      if (!response.ok) throw new Error(data.errors?.[0] || 'Failed to fetch');
+      return data.articles.map(a => ({
+        title: a.title,
+        description: a.description,
+        url: a.url,
+        urlToImage: a.image,
+        publishedAt: a.publishedAt,
+        source: { name: a.source?.name || 'Unknown' },
       }));
     } catch (error) {
       console.error('API Error:', error);

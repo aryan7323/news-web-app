@@ -1,7 +1,7 @@
 const CONFIG = {
-  API_KEY: 'a7151784e72c434a9237160a9ed5cbb0',
-  BASE_URL: 'https://newsapi.org/v2',
-  PROXY_URL: 'https://api.allorigins.win/get?url=',
+  API_KEY: '236cd24932ff66cc7139e8953a342919',
+  BASE_URL: 'https://gnews.io/api/v4',
   DEFAULT_CATEGORY: 'general',
   PAGE_SIZE: 10,
+  FALLBACK_IMG: 'https://placehold.co/600x400?text=No+Image',
 };
