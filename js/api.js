@@ -7,7 +7,7 @@ const API = {
       } else {
         newsUrl = `https://newsapi.org/v2/top-headlines?category=${category}&pageSize=10&country=us&apiKey=${CONFIG.API_KEY}`;
       }
-      const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(newsUrl)}`;
+      const proxyUrl = `https://thingproxy.freeboard.io/fetch/${newsUrl}`;
       const response = await fetch(proxyUrl);
       const data = await response.json();
       if (data.status !== 'ok') throw new Error(data.message || 'Failed to fetch news');
